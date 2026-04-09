@@ -1,0 +1,247 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.billing:billing-app >-----------------------
+[INFO] Building billing-app 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> javafx:0.0.8:run (default-cli) > process-classes @ billing-app >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ billing-app ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ billing-app ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] <<< javafx:0.0.8:run (default-cli) < process-classes @ billing-app <<<
+[INFO] 
+[INFO] 
+[INFO] --- javafx:0.0.8:run (default-cli) @ billing-app ---
+.maven\apache-maven-3.9.6\bin\mvn.cmd : 
+SLF4J: Failed to load class 
+"org.slf4j.impl.StaticLoggerBinder".
+At line:1 char:1
++ .maven\apache-maven-3.9.6\bin\mvn.cmd 
+javafx:run > error3.log 2>&1 ;  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( 
+   SLF4J: Failed t...cLoggerBinder".:String)  
+   [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr 
+   ror
+ 
+SLF4J: Defaulting to no-operation (NOP) 
+logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#Sta
+ticLoggerBinder for further details.
+Database initialized successfully.
+Exception in Application start method
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMetho
+dHandleAccessor.invoke(DirectMethodHandleAcces
+sor.java:118)
+	at java.base/java.lang.reflect.Method.invoke(
+Method.java:580)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.LauncherImpl.launchApplicationWithArgs
+(LauncherImpl.java:464)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.LauncherImpl.launchApplication(Launche
+rImpl.java:364)
+	at java.base/jdk.internal.reflect.DirectMetho
+dHandleAccessor.invoke(DirectMethodHandleAcces
+sor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(
+Method.java:580)
+	at java.base/sun.launcher.LauncherHelper$FXHe
+lper.main(LauncherHelper.java:1164)
+Caused by: java.lang.RuntimeException: 
+Exception in Application start method
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.LauncherImpl.launchApplication1(Launch
+erImpl.java:893)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.LauncherImpl.lambda$launchApplication$
+2(LauncherImpl.java:196)
+	at java.base/java.lang.Thread.run(Thread.java
+:1575)
+Caused by: javafx.fxml.LoadException: 
+/C:/Users/ADMIN/Desktop/bill_1_4/target/classe
+s/com/billing/ui/dashboard.fxml:127
+
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader.
+constructLoadException(FXMLLoader.java:2722)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader.
+loadImpl(FXMLLoader.java:2700)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader.
+loadImpl(FXMLLoader.java:2563)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader.
+load(FXMLLoader.java:2531)
+	at com.billing.Main.loadFXML(Main.java:38)
+	at com.billing.Main.start(Main.java:25)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.LauncherImpl.lambda$launchApplication1
+$9(LauncherImpl.java:839)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.PlatformImpl.lambda$runAndWait$12(Plat
+formImpl.java:483)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.PlatformImpl.lambda$runLater$10(Platfo
+rmImpl.java:456)
+	at java.base/java.security.AccessController.d
+oPrivileged(AccessController.java:400)
+	at javafx.graphics@21.0.1/com.sun.javafx.appl
+ication.PlatformImpl.lambda$runLater$11(Platfo
+rmImpl.java:455)
+	at javafx.graphics@21.0.1/com.sun.glass.ui.In
+vokeLaterDispatcher$Future.run(InvokeLaterDisp
+atcher.java:95)
+	at javafx.graphics@21.0.1/com.sun.glass.ui.wi
+n.WinApplication._runLoop(Native Method)
+	at javafx.graphics@21.0.1/com.sun.glass.ui.wi
+n.WinApplication.lambda$runLoop$3(WinApplicati
+on.java:185)
+	... 1 more
+Caused by: 
+java.lang.IllegalArgumentException: Unable to 
+coerce 40 to class javafx.geometry.Insets.
+	at javafx.fxml@21.0.1/com.sun.javafx.fxml.Bea
+nAdapter.coerce(BeanAdapter.java:497)
+	at javafx.fxml@21.0.1/com.sun.javafx.fxml.Bea
+nAdapter.put(BeanAdapter.java:259)
+	at javafx.fxml@21.0.1/com.sun.javafx.fxml.Bea
+nAdapter.put(BeanAdapter.java:54)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader$
+Element.applyProperty(FXMLLoader.java:525)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader$
+Element.processValue(FXMLLoader.java:375)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader$
+Element.processPropertyAttribute(FXMLLoader.ja
+va:337)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader$
+Element.processInstancePropertyAttributes(FXML
+Loader.java:248)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader$
+ValueElement.processEndElement(FXMLLoader.java
+:780)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader.
+processEndElement(FXMLLoader.java:2969)
+	at javafx.fxml@21.0.1/javafx.fxml.FXMLLoader.
+loadImpl(FXMLLoader.java:2654)
+	... 13 more
+Exception running application com.billing.Main
+[ERROR] Command execution failed.
+org.apache.commons.exec.ExecuteException: Process exited with an error: 1 (Exit value: 1)
+    at org.apache.commons.exec.DefaultExecutor.executeInternal (DefaultExecutor.java:404)
+    at org.apache.commons.exec.DefaultExecutor.execute (DefaultExecutor.java:166)
+    at org.openjfx.JavaFXBaseMojo.executeCommandLine (JavaFXBaseMojo.java:567)
+    at org.openjfx.JavaFXBaseMojo.executeCommandLine (JavaFXBaseMojo.java:434)
+    at org.openjfx.JavaFXRunMojo.execute (JavaFXRunMojo.java:105)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (DirectMethodHandleAccessor.java:103)
+    at java.lang.reflect.Method.invoke (Method.java:580)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:283)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:226)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:407)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:348)
+org.apache.commons.exec.ExecuteException: 
+Process exited with an error: 1 (Exit value: 
+1)
+	at org.apache.commons.exec.DefaultExecutor.ex
+ecuteInternal(DefaultExecutor.java:404)
+	at org.apache.commons.exec.DefaultExecutor.ex
+ecute(DefaultExecutor.java:166)
+	at org.openjfx.JavaFXBaseMojo.executeCommandL
+ine(JavaFXBaseMojo.java:567)
+	at org.openjfx.JavaFXBaseMojo.executeCommandL
+ine(JavaFXBaseMojo.java:434)
+	at org.openjfx.JavaFXRunMojo.execute(JavaFXRu
+nMojo.java:105)
+	at org.apache.maven.plugin.DefaultBuildPlugin
+Manager.executeMojo(DefaultBuildPluginManager.
+java:126)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor.doExecute2(MojoExecutor.java:328)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor.doExecute(MojoExecutor.java:316)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor.execute(MojoExecutor.java:212)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor.execute(MojoExecutor.java:174)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor.access$000(MojoExecutor.java:75)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor$1.run(MojoExecutor.java:162)
+	at org.apache.maven.plugin.DefaultMojosExecut
+ionStrategy.execute(DefaultMojosExecutionStrat
+egy.java:39)
+	at org.apache.maven.lifecycle.internal.MojoEx
+ecutor.execute(MojoExecutor.java:159)
+	at org.apache.maven.lifecycle.internal.Lifecy
+cleModuleBuilder.buildProject(LifecycleModuleB
+uilder.java:105)
+	at org.apache.maven.lifecycle.internal.Lifecy
+cleModuleBuilder.buildProject(LifecycleModuleB
+uilder.java:73)
+	at org.apache.maven.lifecycle.internal.builde
+r.singlethreaded.SingleThreadedBuilder.build(S
+ingleThreadedBuilder.java:53)
+	at org.apache.maven.lifecycle.internal.Lifecy
+cleStarter.execute(LifecycleStarter.java:118)
+	at org.apache.maven.DefaultMaven.doExecute(De
+faultMaven.java:261)
+	at org.apache.maven.DefaultMaven.doExecute(De
+faultMaven.java:173)
+	at org.apache.maven.DefaultMaven.execute(Defa
+ultMaven.java:101)
+	at org.apache.maven.cli.MavenCli.execute(Mave
+nCli.java:906)
+	at org.apache.maven.cli.MavenCli.doMain(Maven
+Cli.java:283)
+	at org.apache.maven.cli.MavenCli.main(MavenCl
+i.java:206)
+	at java.base/jdk.internal.reflect.DirectMetho
+dHandleAccessor.invoke(DirectMethodHandleAcces
+sor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(
+Method.java:580)
+	at org.codehaus.plexus.classworlds.launcher.L
+auncher.launchEnhanced(Launcher.java:283)
+	at org.codehaus.plexus.classworlds.launcher.L
+auncher.launch(Launcher.java:226)
+	at org.codehaus.plexus.classworlds.launcher.L
+auncher.mainWithExitCode(Launcher.java:407)
+	at org.codehaus.plexus.classworlds.launcher.L
+auncher.main(Launcher.java:348)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.174 s
+[INFO] Finished at: 2026-04-01T12:17:04+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.openjfx:javafx-maven-plugin:0.0.8:run (default-cli) on project billing-app: Error: Command execution failed. Process exited with an error: 1 (Exit value: 1) -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.billing.controller.ProductsReportController"
+            prefHeight="720.0" prefWidth="1280.0" stylesheets="@../styles/style.css">
+
+    <!-- Custom Pink Title Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="pink-header">
+            <Button text="← Back" styleClass="back-btn" onAction="#goBack" />
+            <FontIcon iconLiteral="fas-box" iconSize="16" iconColor="WHITE" />
+            <Label text="Products/Services Report" styleClass="pink-header-title" />
+            <Region HBox.hgrow="ALWAYS" />
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="15">
+                <padding><Insets top="15" right="20" bottom="20" left="20"/></padding>
+                
+                <!-- Search Section -->
+                <VBox styleClass="form-section" spacing="15">
+                    <Label text="Search Products/Services" styleClass="form-title" />
+                    
+                    <GridPane hgap="40" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="400" hgrow="ALWAYS" />
+                            <ColumnConstraints minWidth="400" />
+                        </columnConstraints>
+                        
+                        <!-- Col 1: Name, Unit Price, Quantity -->
+                        <VBox spacing="10" GridPane.columnIndex="0">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Product/Service Name" prefWidth="150" styleClass="form-label" />
+                                <TextField fx:id="nameSearchField" HBox.hgrow="ALWAYS" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Unit Price Between" prefWidth="150" styleClass="form-label" />
+                                <TextField prefWidth="120" />
+                                <Label text="and" />
+                                <TextField prefWidth="120" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Quantity Between" prefWidth="150" styleClass="form-label" />
+                                <TextField prefWidth="120" />
+                                <Label text="and" />
+                                <TextField prefWidth="120" />
+                            </HBox>
+                        </VBox>
+                        
+                        <!-- Col 2: Report Type, SKU -->
+                        <VBox spacing="10" GridPane.columnIndex="1">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="REPORT TYPE" prefWidth="100" styleClass="form-label" />
+                                <ComboBox fx:id="reportTypeSelector" prefWidth="250" promptText="Items in Hand" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="SKU" prefWidth="100" styleClass="form-label" />
+                                <TextField prefWidth="250" />
+                            </HBox>
+                        </VBox>
+                    </GridPane>
+                    
+                    <!-- Search Buttons -->
+                    <HBox alignment="CENTER" spacing="10">
+                        <Button text="Search" styleClass="btn-small" onAction="#handleSearch">
+                            <graphic><FontIcon iconLiteral="fas-search" /></graphic>
+                        </Button>
+                        <Button text="Reset" styleClass="btn-small" onAction="#handleReset">
+                            <graphic><FontIcon iconLiteral="fas-sync-alt" /></graphic>
+                        </Button>
+                        <Button text="Refresh" styleClass="btn-small" onAction="#handleRefresh" style="-fx-border-color: #17a2b8; -fx-text-fill: #17a2b8;">
+                            <graphic><FontIcon iconLiteral="fas-redo" iconColor="#17a2b8" /></graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+                
+                <!-- Results Section -->
+                <VBox styleClass="form-section" spacing="10">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Results" styleClass="form-title" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <HBox spacing="10">
+                            <Button text="+ New Product/Service" styleClass="btn-small" style="-fx-text-fill: #17a2b8;" onAction="#handleNewProduct" />
+                            <Button text="Import" styleClass="btn-small" onAction="#handleImport">
+                                <graphic><FontIcon iconLiteral="fas-file-import" /></graphic>
+                            </Button>
+                            <Button text="Export" styleClass="btn-small" onAction="#handleExport">
+                                <graphic><FontIcon iconLiteral="fas-file-export" /></graphic>
+                            </Button>
+                        </HBox>
+                    </HBox>
+                    
+                    <TableView fx:id="productsTable" prefHeight="350" styleClass="table-view">
+                        <placeholder>
+                            <VBox alignment="CENTER" spacing="10">
+                                <FontIcon iconLiteral="fas-search" iconSize="48" iconColor="#ccc" />
+                                <Label text="There are no results for your search criteria..." style="-fx-text-fill: #555;" />
+                            </VBox>
+                        </placeholder>
+                        <columns>
+                            <TableColumn text="No." prefWidth="50" />
+                            <TableColumn text="Product/Service Name" prefWidth="250" />
+                            <TableColumn text="Description" prefWidth="300" />
+                            <TableColumn text="Quantity" prefWidth="100" />
+                            <TableColumn text="Unit Price" prefWidth="100" />
+                            <TableColumn text="UoM" prefWidth="80" />
+                            <TableColumn text="Tax" prefWidth="100" />
+                            <TableColumn text="Action" prefWidth="80" />
+                        </columns>
+                    </TableView>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

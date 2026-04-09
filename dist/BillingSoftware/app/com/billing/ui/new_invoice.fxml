@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.billing.controller.NewInvoiceController"
+            prefHeight="720.0" prefWidth="1280.0" stylesheets="@../styles/style.css">
+
+    <!-- Custom Pink Title Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="pink-header">
+            <Button text="← Back" styleClass="back-btn" onAction="#goBack" />
+            <FontIcon iconLiteral="fas-file-invoice" iconSize="16" iconColor="WHITE" />
+            <Label text="New Invoice" styleClass="pink-header-title" />
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- Minimize / Maximize / Close simulation here if truly borderless, but standard stage buttons are easier. -->
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20">
+                <padding><Insets top="15" right="20" bottom="20" left="20"/></padding>
+                
+                <!-- Main Form Section -->
+                <VBox styleClass="form-section" spacing="15">
+                    
+                    <!-- Document Data Title -->
+                    <Label text="Document Data" styleClass="form-title" />
+                    
+                    <!-- Document Data Grid -->
+                    <GridPane hgap="30" vgap="15">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="250" />
+                            <ColumnConstraints minWidth="300" />
+                            <ColumnConstraints minWidth="300" hgrow="ALWAYS" />
+                        </columnConstraints>
+
+                        <!-- Column 1: Client Info -->
+                        <VBox spacing="10" GridPane.columnIndex="0">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Client" prefWidth="80" styleClass="form-label"/>
+                                <ComboBox fx:id="clientSelector" prefWidth="250" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Ship to" prefWidth="80" styleClass="form-label"/>
+                                <ComboBox fx:id="shipToSelector" prefWidth="250" />
+                            </HBox>
+                            <Region prefHeight="40" />
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Place of Supply" prefWidth="80" styleClass="form-label"/>
+                                <ComboBox fx:id="placeOfSupplySelector" prefWidth="250" />
+                            </HBox>
+                        </VBox>
+
+                        <!-- Column 2: Document Info -->
+                        <VBox spacing="10" GridPane.columnIndex="1">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Document Number" prefWidth="120" styleClass="form-label"/>
+                                <TextField text="1" prefWidth="200" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="P.O. Number" prefWidth="120" styleClass="form-label"/>
+                                <TextField prefWidth="200" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="P.O. Date" prefWidth="120" styleClass="form-label"/>
+                                <DatePicker prefWidth="200" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Custom Label 1" prefWidth="120" styleClass="form-label"/>
+                                <TextField prefWidth="200" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Custom Label 2" prefWidth="120" styleClass="form-label"/>
+                                <TextField prefWidth="200" />
+                            </HBox>
+                        </VBox>
+
+                        <!-- Column 3: Dates & Payment -->
+                        <VBox spacing="10" GridPane.columnIndex="2">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Issue Date" prefWidth="100" styleClass="form-label"/>
+                                <DatePicker prefWidth="160" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Payment Terms" prefWidth="100" styleClass="form-label"/>
+                                <ComboBox fx:id="paymentTermsSelector" prefWidth="160" promptText="Due On The Specified Date" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Due Date" prefWidth="100" styleClass="form-label"/>
+                                <DatePicker prefWidth="160" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Bank" prefWidth="100" styleClass="form-label"/>
+                                <ComboBox fx:id="bankSelector" prefWidth="160" />
+                            </HBox>
+                        </VBox>
+                    </GridPane>
+
+                    <Separator />
+
+                    <!-- Product Input Line -->
+                    <HBox spacing="10" alignment="BOTTOM_LEFT">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Label text="Product" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                                <Button onAction="#handleOpenAddProduct" 
+                                        style="-fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;"
+                                        mnemonicParsing="false">
+                                    <graphic>
+                                        <FontIcon iconLiteral="fas-plus-circle" iconSize="14" iconColor="#28a745" />
+                                    </graphic>
+                                    <tooltip><Tooltip text="Add New Product/Service" /></tooltip>
+                                </Button>
+                            </HBox>
+                            <ComboBox fx:id="productSelector" maxWidth="Infinity" />
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Description" styleClass="form-label"/>
+                            <TextField fx:id="descriptionField" />
+                        </VBox>
+                        <VBox spacing="5" prefWidth="100">
+                            <Label text="UoM" styleClass="form-label"/>
+                            <ComboBox fx:id="uomSelector" maxWidth="Infinity" />
+                        </VBox>
+                        <VBox spacing="5" prefWidth="80">
+                            <Label text="QTY" styleClass="form-label"/>
+                            <TextField fx:id="quantityField" text="1" />
+                        </VBox>
+                        <VBox spacing="5" prefWidth="100">
+                            <Label text="Unit Price" styleClass="form-label"/>
+                            <TextField fx:id="unitPriceField" />
+                        </VBox>
+                        <VBox spacing="5" prefWidth="100">
+                            <Label text="Discount (%)" styleClass="form-label"/>
+                            <TextField />
+                        </VBox>
+                        <VBox spacing="5" prefWidth="120">
+                            <Label text="Tax" styleClass="form-label"/>
+                            <ComboBox fx:id="taxSelector" maxWidth="Infinity" />
+                        </VBox>
+                        <VBox alignment="BOTTOM_CENTER">
+                            <Button text="+ ADD" styleClass="btn-small" onAction="#handleAddProduct" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Product Table -->
+                    <TableView fx:id="invoiceTable" prefHeight="150" styleClass="table-view">
+                        <placeholder>
+                            <Label text="You haven't added any product/service to this invoice yet." />
+                        </placeholder>
+                        <columns>
+                            <TableColumn text="No." prefWidth="50" />
+                            <TableColumn text="Product/Service" prefWidth="150" />
+                            <TableColumn text="HSN/SAC" prefWidth="80" />
+                            <TableColumn text="Description" prefWidth="150" />
+                            <TableColumn text="UoM" prefWidth="60" />
+                            <TableColumn text="QTY" prefWidth="60" />
+                            <TableColumn text="Unit Price" prefWidth="100" />
+                            <TableColumn text="Value" prefWidth="100" />
+                            <TableColumn text="Discount" prefWidth="80" />
+                            <TableColumn text="CGST" prefWidth="80" />
+                            <TableColumn text="SGST" prefWidth="80" />
+                            <TableColumn text="IGST" prefWidth="80" />
+                            <TableColumn text="VAT" prefWidth="80" />
+                            <TableColumn text="Action" prefWidth="60" />
+                        </columns>
+                    </TableView>
+
+                    <!-- Footer Options & Totals -->
+                    <HBox spacing="50">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <CheckBox text="Discount on ALL" styleClass="form-label" />
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <CheckBox text="Add Shipping and Packaging costs" selected="true" styleClass="form-label" />
+                                <TextField text="0.00" prefWidth="80" />
+                                <Label text="₹" />
+                            </HBox>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Shipping tax" prefWidth="150" alignment="CENTER_RIGHT" styleClass="form-label"/>
+                                <ComboBox fx:id="shippingTaxSelector" prefWidth="80" promptText="0 %" />
+                            </HBox>
+                            <CheckBox text="Show CESS" styleClass="form-label"/>
+                            <CheckBox text="Subject to Reverse Charges" styleClass="form-label"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <CheckBox text="Apply TDS" styleClass="form-label"/>
+                                <ComboBox fx:id="tdsSelector" prefWidth="100" />
+                            </HBox>
+                            <CheckBox text="Discount on TOTAL" styleClass="form-label"/>
+                            
+                            <Button text="+ Shipping eWBI Info" styleClass="btn-small" style="-fx-border-color: transparent;" />
+                            <Button text="+ More Options" styleClass="btn-small" style="-fx-border-color: transparent;" />
+                            
+                            <Separator />
+                            
+                            <CheckBox text="Add Payment" styleClass="form-label"/>
+                            <CheckBox text="Get Paid Online (PayPal)" styleClass="form-label"/>
+                        </VBox>
+                        
+                        <VBox alignment="BOTTOM_RIGHT" spacing="20" minWidth="300">
+                            <!-- Total Row -->
+                            <HBox alignment="CENTER_RIGHT" spacing="20">
+                                <Label text="TOTAL" styleClass="total-label" style="-fx-text-fill: #17a2b8;" />
+                                <Label fx:id="totalLabel" text="₹ 0" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                            </HBox>
+                            <Button text="→ Preview Document" styleClass="btn-primary" onAction="#handleSubmit" />
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Notes Section -->
+                    <HBox spacing="20">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Note" styleClass="form-label" />
+                            <TextArea prefHeight="60" promptText="ex.: Declaration or Terms &amp; Conditions" />
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Private Notes (not shown to client)" styleClass="form-label" />
+                            <TextArea prefHeight="60" />
+                        </VBox>
+                    </HBox>
+                    
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

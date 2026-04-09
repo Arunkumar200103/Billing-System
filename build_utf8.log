@@ -1,0 +1,41 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.billing:billing-app >-----------------------
+[INFO] Building billing-app 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 6 problems were encountered while building the effective model for org.openjfx:javafx-controls:jar:21.0.1 during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ billing-app ---
+[INFO] Copying 22 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ billing-app ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 37 source files with javac [debug release 21] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/ADMIN/Downloads/BillingSoftware/bill_1_4/src/main/java/com/billing/db/DatabaseManager.java:[306,23] implicitly declared classes are a preview feature and are disabled by default.
+  (use --enable-preview to enable implicitly declared classes)
+[ERROR] /C:/Users/ADMIN/Downloads/BillingSoftware/bill_1_4/src/main/java/com/billing/db/DatabaseManager.java:[309,1] class, interface, enum, or record expected
+[ERROR] /C:/Users/ADMIN/Downloads/BillingSoftware/bill_1_4/src/main/java/com/billing/db/DatabaseManager.java:[1,1] implicitly declared class should not have package declaration
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.719 s
+[INFO] Finished at: 2026-04-08T12:16:35+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project billing-app: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/ADMIN/Downloads/BillingSoftware/bill_1_4/src/main/java/com/billing/db/DatabaseManager.java:[306,23] implicitly declared classes are a preview feature and are disabled by default.
+[ERROR]   (use --enable-preview to enable implicitly declared classes)
+[ERROR] /C:/Users/ADMIN/Downloads/BillingSoftware/bill_1_4/src/main/java/com/billing/db/DatabaseManager.java:[309,1] class, interface, enum, or record expected
+[ERROR] /C:/Users/ADMIN/Downloads/BillingSoftware/bill_1_4/src/main/java/com/billing/db/DatabaseManager.java:[1,1] implicitly declared class should not have package declaration
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

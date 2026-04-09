@@ -1,0 +1,374 @@
+/* Modern CSS for JavaFX Billing App */
+
+.root {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Navigation Bar */
+.nav-bar {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 0;
+    -fx-padding: 5 15 5 15;
+    -fx-border-color: transparent transparent #e9ecef transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.nav-link {
+    -fx-text-fill: #495057;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 4;
+}
+
+.nav-link:hover {
+    -fx-text-fill: #007bff;
+    -fx-background-color: #e2e6ea;
+    -fx-background-radius: 4;
+}
+
+.nav-link:pressed {
+    -fx-background-color: #ced4da;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* Dashboard Header Summary */
+.summary-bar {
+    -fx-padding: 20 0 20 0;
+    -fx-background-color: #ffffff;
+}
+
+.summary-label {
+    -fx-text-fill: #17a2b8;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.summary-count {
+    -fx-text-fill: #343a40;
+    -fx-font-weight: bold;
+}
+
+/* Action Tiles */
+.new-invoice-tile {
+    -fx-background-color: #008cba;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+}
+
+.new-invoice-tile:hover {
+    -fx-background-color: #007ba1;
+    -fx-effect: dropshadow(gaussian, rgba(0,140,186,0.4), 12, 0, 0, 3);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.new-invoice-tile:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.new-invoice-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.action-tile {
+    -fx-background-color: #008cba;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-padding: 10 15 10 15;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 1);
+}
+
+.action-tile:hover {
+    -fx-background-color: #007ba1;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(gaussian, rgba(0,140,186,0.3), 8, 0, 0, 2);
+}
+
+.action-tile:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+    -fx-background-color: #006d91;
+}
+
+.action-tile-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: #008cba;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: #008cba;
+    -fx-font-size: 14px;
+    -fx-padding: 10 15 10 15;
+    -fx-cursor: hand;
+}
+
+.action-tile-secondary:hover {
+    -fx-background-color: rgba(0, 140, 186, 0.1);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.action-tile-secondary:pressed {
+    -fx-background-color: rgba(0, 140, 186, 0.2);
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* Sidebar Section Headers */
+.section-header {
+    -fx-text-fill: #008cba;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 5 0;
+}
+
+.sidebar-link {
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 13px;
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.sidebar-link:hover {
+    -fx-text-fill: #008cba;
+    -fx-underline: true;
+}
+
+/* New Invoice / Report Screens */
+.pink-header {
+    -fx-background-color: linear-gradient(to right, #e3005a, #c80050);
+    -fx-padding: 10 15 10 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6, 0, 0, 2);
+}
+
+.pink-header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.back-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+    -fx-padding: 0 10 0 0;
+}
+.back-btn:hover {
+    -fx-text-fill: #ffd0e0;
+}
+.back-btn:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+.form-section {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4, 0, 0, 1);
+}
+
+.form-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #495057;
+    -fx-padding: 0 0 10 0;
+}
+
+.form-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #495057;
+}
+
+/* Custom Table View */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 4;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #337ab7;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-size: 35;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-color: transparent #286090 transparent transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-alignment: center;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+.table-view .table-row-cell:even {
+    -fx-background-color: #ffffff;
+}
+.table-view .table-row-cell:selected {
+    -fx-background-color: #d4edfc;
+}
+
+/* ========== BUTTON STYLES (Smooth & Premium) ========== */
+
+/* Small Action Buttons */
+.btn-small {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: #333;
+    -fx-font-size: 11px;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 2, 0, 0, 1);
+}
+.btn-small:hover {
+    -fx-background-color: #e6e6e6;
+    -fx-border-color: #aaa;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 4, 0, 0, 1);
+}
+.btn-small:pressed {
+    -fx-background-color: #d5d5d5;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* + ADD Button (Green accent) */
+.btn-add {
+    -fx-background-color: #28a745;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(40,167,69,0.3), 4, 0, 0, 1);
+}
+.btn-add:hover {
+    -fx-background-color: #218838;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(40,167,69,0.5), 8, 0, 0, 2);
+}
+.btn-add:pressed {
+    -fx-background-color: #1e7e34;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* Primary Action Button */
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #4a90d9, #337ab7);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 20 8 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(51,122,183,0.3), 6, 0, 0, 2);
+}
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #5a9fe0, #2a6daa);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-effect: dropshadow(gaussian, rgba(51,122,183,0.5), 10, 0, 0, 3);
+}
+.btn-primary:pressed {
+    -fx-background-color: #286090;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+.total-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17a2b8;
+}
+
+/* ========== PERSISTENT SIDEBAR ========== */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50, #1a252f);
+    -fx-min-width: 230px;
+    -fx-max-width: 230px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 3, 0);
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ecf0f1;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 15 10 15;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: #34495e;
+    -fx-text-fill: #17a2b8;
+}
+
+.sidebar-btn:pressed {
+    -fx-background-color: #1a252f;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.sidebar-btn .ikonli-font-icon {
+    -fx-icon-color: #ecf0f1;
+    -fx-padding: 0 10 0 0;
+}
+
+.sidebar-btn:hover .ikonli-font-icon {
+    -fx-icon-color: #17a2b8;
+}
+
+/* ========== COMBO BOX STYLING ========== */
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+.combo-box:hover {
+    -fx-border-color: #80bdff;
+}
+.combo-box:focused {
+    -fx-border-color: #17a2b8;
+    -fx-effect: dropshadow(gaussian, rgba(23,162,184,0.25), 4, 0, 0, 0);
+}
+
+/* ========== TEXT FIELD FOCUS ========== */
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #17a2b8;
+    -fx-effect: dropshadow(gaussian, rgba(23,162,184,0.25), 4, 0, 0, 0);
+}
+
+/* ========== SCROLL PANE ========== */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}

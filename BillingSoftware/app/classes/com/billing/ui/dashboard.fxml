@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.billing.controller.DashboardController"
+            prefHeight="720.0" prefWidth="1280.0" stylesheets="@../styles/style.css">
+    
+    <top>
+        <VBox>
+            <!-- Navigation Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="15" styleClass="nav-bar">
+                <Button text="+ New" styleClass="nav-link" onAction="#handleNewInvoice"/>
+                <Button text="Settings" styleClass="nav-link" onAction="#handleCompanyDetails"/>
+                <Button text="Tools" styleClass="nav-link" onAction="#handleToolsInfo"/>
+                <Button text="Reports" styleClass="nav-link" onAction="#handleInvoicesReport"/>
+                <Button text="POS" styleClass="nav-link" onAction="#handlePOSInfo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Help" styleClass="nav-link" onAction="#handleHelpInfo"/>
+                <Button text="Get Premium Features" styleClass="nav-link" onAction="#handlePremiumInfo"/>
+                <Button text="Contact" styleClass="nav-link" onAction="#handleContactInfo"/>
+            </HBox>
+            
+            <Separator />
+            
+            <!-- Summary Bar -->
+            <HBox spacing="40" alignment="CENTER" styleClass="summary-bar">
+                <HBox spacing="5" alignment="CENTER" onMouseClicked="#handleInvoicesReport" style="-fx-cursor: hand;">
+                    <Label text="Unpaid Invoices:" styleClass="summary-label" />
+                    <Label fx:id="unpaidInvoicesCount" text="0" styleClass="summary-count" />
+                </HBox>
+                <HBox spacing="5" alignment="CENTER" onMouseClicked="#handleQuotationsReport" style="-fx-cursor: hand;">
+                    <Label text="Overdue Quotes:" styleClass="summary-label" />
+                    <Label fx:id="overdueQuotesCount" text="0" styleClass="summary-count" />
+                </HBox>
+                <HBox spacing="5" alignment="CENTER" onMouseClicked="#handleProductsReport" style="-fx-cursor: hand;">
+                    <Label text="Low Stock Items:" styleClass="summary-label" />
+                    <Label fx:id="lowStockCount" text="0" styleClass="summary-count" />
+                </HBox>
+                <HBox spacing="5" alignment="CENTER" style="-fx-cursor: hand;">
+                    <Label text="Unpaid Bills:" styleClass="summary-label" />
+                    <Label fx:id="unpaidBillsCount" text="0" styleClass="summary-count" />
+                </HBox>
+                <HBox spacing="5" alignment="CENTER" style="-fx-cursor: hand;">
+                    <Label text="Total Sales Today:" styleClass="summary-label" style="-fx-text-fill: #28a745;" />
+                    <Label fx:id="totalSalesLabel" text="₹ 0.00" styleClass="summary-count" />
+                </HBox>
+            </HBox>
+            
+            <Separator />
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox alignment="CENTER" spacing="50">
+                <padding>
+                    <Insets top="40" right="40" bottom="40" left="40"/>
+                </padding>
+                
+                <HBox alignment="CENTER" spacing="50">
+                    <!-- Left Section: Main Actions -->
+                    <VBox spacing="10">
+                        <!-- New Invoice Big Tile -->
+                        <HBox alignment="CENTER" spacing="20" prefWidth="350" prefHeight="140" styleClass="new-invoice-tile" onMouseClicked="#handleNewInvoice">
+                            <FontIcon iconLiteral="fas-file-invoice" iconSize="64" iconColor="WHITE" />
+                            <Label text="NEW INVOICE" styleClass="new-invoice-text" />
+                        </HBox>
+                        
+                        <!-- Actions Grid -->
+                        <GridPane hgap="10" vgap="10">
+                            <Button GridPane.columnIndex="0" GridPane.rowIndex="0" text="+ QUOTATION" prefWidth="170" styleClass="action-tile" onAction="#handleQuotation"/>
+                            <Button GridPane.columnIndex="1" GridPane.rowIndex="0" text="+ PROFORMA INVOICE" prefWidth="170" styleClass="action-tile" onAction="#handleProformaInvoice"/>
+                            <Button GridPane.columnIndex="0" GridPane.rowIndex="1" text="+ BILL OF SUPPLY" prefWidth="170" styleClass="action-tile" onAction="#handleBillOfSupply"/>
+                            <Button GridPane.columnIndex="1" GridPane.rowIndex="1" text="+ DELIVERY NOTE / CHALLAN" prefWidth="170" styleClass="action-tile" onAction="#handleDeliveryNote"/>
+                            <Button GridPane.columnIndex="0" GridPane.rowIndex="2" text="+ CREDIT NOTE" prefWidth="170" styleClass="action-tile-secondary" onAction="#handleCreditNotesReport"/>
+                            <Button GridPane.columnIndex="1" GridPane.rowIndex="2" text="+ DEBIT NOTE" prefWidth="170" styleClass="action-tile-secondary" onAction="#handleDebitNotesReport"/>
+                        </GridPane>
+                        
+                        <HBox alignment="CENTER">
+                             <padding>
+                                 <Insets top="10" right="0" bottom="0" left="0"/>
+                             </padding>
+                             <Button text="+ PAYMENT" styleClass="sidebar-link" style="-fx-font-weight: bold; -fx-text-fill: #17a2b8; -fx-font-size: 14px;" onAction="#handlePaymentDocument"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Right Section: Lists -->
+                    <VBox spacing="20" minWidth="300">
+                        
+                        <VBox spacing="5">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <FontIcon iconLiteral="fas-chart-line" iconSize="20" iconColor="#17a2b8" />
+                                <Label text="SALES REPORTS:" styleClass="section-header" />
+                            </HBox>
+                            <Button text="Invoices" styleClass="sidebar-link" onAction="#handleInvoicesReport"/>
+                            <Button text="Quotations, Proformas &amp; Challans" styleClass="sidebar-link" onAction="#handleQuotationsReport"/>
+                            <Button text="Credit Notes" styleClass="sidebar-link" onAction="#handleCreditNotesReport"/>
+                            <Button text="Debit Notes" styleClass="sidebar-link" onAction="#handleDebitNotesReport"/>
+                            <Button text="Payment Documents" styleClass="sidebar-link" onAction="#handlePaymentDocumentsReport"/>
+                            <Button text="Clients/Customers" styleClass="sidebar-link" onAction="#handleClientsReport"/>
+                            <Button text="Products/Services" styleClass="sidebar-link" onAction="#handleProductsReport"/>
+                        </VBox>
+                        
+                        <VBox spacing="5">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <FontIcon iconLiteral="fas-tools" iconSize="20" iconColor="#17a2b8" />
+                                <Label text="TOOLS:" styleClass="section-header" />
+                            </HBox>
+                            <Button text="Backup Data" styleClass="sidebar-link"/>
+                            <Button text="Restore Data" styleClass="sidebar-link"/>
+                            <Button text="GSTR Reports" styleClass="sidebar-link"/>
+                            <Button text="Inventory &amp; Sales Reports" styleClass="sidebar-link"/>
+                        </VBox>
+                        
+                        <VBox spacing="5">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <FontIcon iconLiteral="fas-wrench" iconSize="20" iconColor="#17a2b8" />
+                                <Label text="SETTINGS:" styleClass="section-header" />
+                            </HBox>
+                            <Button text="Company Details" styleClass="sidebar-link" onAction="#handleCompanyDetails"/>
+                            <Button text="Taxes" styleClass="sidebar-link"/>
+                            <Button text="Email" styleClass="sidebar-link"/>
+                            <Button text="Preferences" styleClass="sidebar-link"/>
+                        </VBox>
+                        
+                    </VBox>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.billing.controller.MainController"
+            prefHeight="720.0" prefWidth="1280.0" stylesheets="@../styles/style.css">
+    
+    <left>
+        <VBox spacing="10" styleClass="sidebar">
+            <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 20 0;">
+                <FontIcon iconLiteral="fas-file-invoice-dollar" iconSize="32" iconColor="#17a2b8" />
+                <Label text="SHINE Billing" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" />
+            </HBox>
+            
+            <Button text=" Dashboard" maxWidth="Infinity" styleClass="sidebar-btn" onAction="#showDashboard">
+                <graphic><FontIcon iconLiteral="fas-home" iconColor="WHITE" /></graphic>
+            </Button>
+            <Button text=" New Invoice" maxWidth="Infinity" styleClass="sidebar-btn" onAction="#showNewInvoice">
+                <graphic><FontIcon iconLiteral="fas-plus-circle" iconColor="WHITE" /></graphic>
+            </Button>
+            <Button text=" Invoices Report" maxWidth="Infinity" styleClass="sidebar-btn" onAction="#showInvoicesReport">
+                <graphic><FontIcon iconLiteral="fas-list" iconColor="WHITE" /></graphic>
+            </Button>
+            <Button text=" Products" maxWidth="Infinity" styleClass="sidebar-btn" onAction="#showProductsReport">
+                <graphic><FontIcon iconLiteral="fas-box" iconColor="WHITE" /></graphic>
+            </Button>
+            <Button text=" Clients" maxWidth="Infinity" styleClass="sidebar-btn" onAction="#showClientsReport">
+                <graphic><FontIcon iconLiteral="fas-users" iconColor="WHITE" /></graphic>
+            </Button>
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <Button text=" Settings" maxWidth="Infinity" styleClass="sidebar-btn" onAction="#showSettings">
+                <graphic><FontIcon iconLiteral="fas-cog" iconColor="WHITE" /></graphic>
+            </Button>
+        </VBox>
+    </left>
+    
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f4f7f6;" />
+    </center>
+    
+</BorderPane>

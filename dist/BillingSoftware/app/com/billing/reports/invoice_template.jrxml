@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="invoice_template" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a7f8b9c0-d1e2-4f3a-8b4c-9d0e1f2a3b4c">
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+    
+    <parameter name="invoiceNumber" class="java.lang.String"/>
+    <parameter name="customerName" class="java.lang.String"/>
+    <parameter name="date" class="java.lang.String"/>
+    <parameter name="subtotal" class="java.lang.Double"/>
+    <parameter name="gstTotal" class="java.lang.Double"/>
+    <parameter name="grandTotal" class="java.lang.Double"/>
+    <parameter name="companyName" class="java.lang.String"/>
+    <parameter name="companyAddress" class="java.lang.String"/>
+    <parameter name="companyPhone" class="java.lang.String"/>
+    <parameter name="companyGst" class="java.lang.String"/>
+    
+    <field name="productName" class="java.lang.String"/>
+    <field name="quantity" class="java.lang.Integer"/>
+    <field name="price" class="java.lang.Double"/>
+    <field name="totalAmount" class="java.lang.Double"/>
+    
+    <title>
+        <band height="120" splitType="Stretch">
+            <textField>
+                <reportElement x="0" y="0" width="555" height="30" uuid="e7f8b9c0"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{companyName}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="0" y="30" width="555" height="15" uuid="e7f8b9c1"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$P{companyAddress}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="0" y="45" width="555" height="15" uuid="e7f8b9c2"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["Ph: " + $P{companyPhone} + " | GST: " + $P{companyGst}]]></textFieldExpression>
+            </textField>
+            
+            <line>
+                <reportElement x="0" y="65" width="555" height="1" uuid="e7f8b9c3"/>
+            </line>
+            
+            <staticText>
+                <reportElement x="0" y="70" width="100" height="20" uuid="e7f8b9c4"/>
+                <textElement><font isBold="true"/></textElement>
+                <text><![CDATA[Bill To:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="90" width="200" height="20" uuid="e7f8b9c5"/>
+                <textFieldExpression><![CDATA[$P{customerName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="355" y="70" width="200" height="20" uuid="e7f8b9c6"/>
+                <textElement textAlignment="Right"><font isBold="true"/></textElement>
+                <textFieldExpression><![CDATA["Invoice No: " + $P{invoiceNumber}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="355" y="90" width="200" height="20" uuid="e7f8b9c7"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Date: " + $P{date}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    
+    <columnHeader>
+        <band height="30" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="0" width="250" height="30" uuid="g7f8b9c4"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Product Name]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="250" y="0" width="100" height="30" uuid="g7f8b9c5"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Quantity]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="350" y="0" width="100" height="30" uuid="g7f8b9c6"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Price]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="450" y="0" width="105" height="30" uuid="g7f8b9c7"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Total]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    
+    <detail>
+        <band height="20" splitType="Stretch">
+            <textField>
+                <reportElement x="0" y="0" width="250" height="20" uuid="h7f8b9c8"/>
+                <box><pen lineWidth="0.25"/></box>
+                <textElement textAlignment="Left" verticalAlignment="Middle"><paragraph leftIndent="5"/></textElement>
+                <textFieldExpression><![CDATA[$F{productName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="250" y="0" width="100" height="20" uuid="h7f8b9c9"/>
+                <box><pen lineWidth="0.25"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="350" y="0" width="100" height="20" uuid="h7f8b9ca"/>
+                <box><pen lineWidth="0.25"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><paragraph rightIndent="5"/></textElement>
+                <textFieldExpression><![CDATA[$F{price}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="450" y="0" width="105" height="20" uuid="h7f8b9cb"/>
+                <box><pen lineWidth="0.25"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><paragraph rightIndent="5"/></textElement>
+                <textFieldExpression><![CDATA[$F{totalAmount}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    
+    <columnFooter>
+        <band height="70" splitType="Stretch">
+            <staticText>
+                <reportElement x="350" y="10" width="100" height="20" uuid="i7f8b9cc"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[Subtotal: ]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="450" y="10" width="105" height="20" uuid="i7f8b9cd"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{subtotal}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="350" y="30" width="100" height="20" uuid="i7f8b9ce"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font isBold="true"/></textElement>
+                <text><![CDATA[GST Total: ]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="450" y="30" width="105" height="20" uuid="i7f8b9cf"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{gstTotal}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="350" y="50" width="100" height="20" uuid="i7f8b9d0"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font isBold="true" size="12"/></textElement>
+                <text><![CDATA[Grand Total: ]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="450" y="50" width="105" height="20" uuid="i7f8b9d1"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"><font isBold="true" size="12"/></textElement>
+                <textFieldExpression><![CDATA[$P{grandTotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </columnFooter>
+</jasperReport>

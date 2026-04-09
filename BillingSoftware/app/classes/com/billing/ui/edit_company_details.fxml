@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.billing.controller.CompanyDetailsController"
+            prefHeight="720.0" prefWidth="1000.0" stylesheets="@../styles/style.css">
+
+    <!-- Custom Pink Title Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="pink-header">
+            <Button text="← Back" styleClass="back-btn" onAction="#goBack" />
+            <FontIcon iconLiteral="fas-building" iconSize="16" iconColor="WHITE" />
+            <Label text="Edit Company Details" styleClass="pink-header-title" />
+            <Region HBox.hgrow="ALWAYS" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="0" style="-fx-background-color: #f4f6f9;">
+            <padding><Insets top="0" right="0" bottom="0" left="0"/></padding>
+            
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                <tabs>
+                    <Tab text="Company Details">
+                        <content>
+                            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                                <VBox spacing="15" styleClass="form-section">
+                                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                                    
+                                    <Label text="Company Details" styleClass="form-title" />
+                                    
+                                    <GridPane hgap="30" vgap="15">
+                                        <columnConstraints>
+                                            <ColumnConstraints minWidth="400" />
+                                            <ColumnConstraints minWidth="400" hgrow="ALWAYS" />
+                                        </columnConstraints>
+                                        
+                                        <!-- Col 1 -->
+                                        <VBox spacing="10" GridPane.columnIndex="0">
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="Company Name" prefWidth="120" styleClass="form-label" />
+                                                <TextField fx:id="companyName" HBox.hgrow="ALWAYS" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="Country" prefWidth="120" styleClass="form-label" />
+                                                <ComboBox prefWidth="250" promptText="India" />
+                                            </HBox>
+                                            <HBox alignment="TOP_LEFT" spacing="10">
+                                                <Label text="Address" prefWidth="120" styleClass="form-label" />
+                                                <TextArea fx:id="address" prefHeight="100" HBox.hgrow="ALWAYS" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="City" prefWidth="120" styleClass="form-label" />
+                                                <ComboBox prefWidth="250" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="State" prefWidth="120" styleClass="form-label" />
+                                                <ComboBox prefWidth="250" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="PIN Code" prefWidth="120" styleClass="form-label" />
+                                                <TextField HBox.hgrow="ALWAYS" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="Company Phone" prefWidth="120" styleClass="form-label" />
+                                                <TextField fx:id="phone" HBox.hgrow="ALWAYS" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="Email" prefWidth="120" styleClass="form-label" />
+                                                <TextField fx:id="email" HBox.hgrow="ALWAYS" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="Website" prefWidth="120" styleClass="form-label" />
+                                                <TextField fx:id="website" HBox.hgrow="ALWAYS" />
+                                            </HBox>
+                                        </VBox>
+                                        
+                                        <!-- Col 2 -->
+                                        <VBox spacing="10" GridPane.columnIndex="1">
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <ComboBox prefWidth="120" promptText="TIN" />
+                                                <TextField fx:id="tin" HBox.hgrow="ALWAYS" promptText="Like: 14123456789" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <ComboBox prefWidth="120" promptText="Service Tax No" />
+                                                <TextField fx:id="serviceTaxNo" HBox.hgrow="ALWAYS" promptText="Like: AAAAA9999AST001" />
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                                <Label text="PAN" prefWidth="120" styleClass="form-label" />
+                                                <TextField fx:id="pan" HBox.hgrow="ALWAYS" promptText="Like: AAAAA9999A" />
+                                            </HBox>
+                                            <HBox alignment="TOP_LEFT" spacing="10">
+                                                <Label text="Additional Details" prefWidth="120" styleClass="form-label" />
+                                                <TextArea prefHeight="100" HBox.hgrow="ALWAYS" promptText="Add your company slogan or any other details you'd like to display in the invoice header. (like LST &amp; CST numbers if you still use them)" />
+                                            </HBox>
+                                        </VBox>
+                                    </GridPane>
+                                </VBox>
+                            </ScrollPane>
+                        </content>
+                    </Tab>
+                    <Tab text="Taxation &amp; Extra Details">
+                        <content>
+                            <VBox spacing="15" styleClass="form-section">
+                                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                                <Label text="Taxation &amp; Extra Details (Placeholder)" styleClass="form-title" />
+                            </VBox>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+            
+            <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: #f4f6f9; -fx-padding: 10 20 10 20; -fx-border-color: #dee2e6 transparent transparent transparent;">
+                <Button text="✓ Proceed &amp; Save" styleClass="btn-primary" onAction="#handleSave" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

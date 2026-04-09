@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.billing.controller.AddInvoicePaymentController"
+      spacing="15" stylesheets="@../styles/style.css"
+      style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 1;">
+    
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <FontIcon iconLiteral="fas-money-bill-wave" iconSize="20" iconColor="#17a2b8" />
+        <Label text="Add Payment" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+    </HBox>
+    <Separator />
+    
+    <GridPane hgap="15" vgap="15">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" />
+            <ColumnConstraints minWidth="200" />
+        </columnConstraints>
+        
+        <Label text="Invoice No:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label" />
+        <TextField fx:id="invoiceNoField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="read-only-field" style="-fx-background-color: #f4f6f9;" />
+        
+        <Label text="Customer:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label" />
+        <TextField fx:id="customerField" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="read-only-field" style="-fx-background-color: #f4f6f9;" />
+        
+        <Label text="Amount:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label" />
+        <TextField fx:id="amountField" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+        
+        <Label text="Payment Date:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label" />
+        <DatePicker fx:id="payDatePicker" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="200" />
+        
+        <Label text="Payment Mode:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="form-label" />
+        <ComboBox fx:id="paymentModeSelector" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="200" />
+        
+        <!-- Dynamic field row -->
+        <Label fx:id="referenceLabel" text="Reference #:" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="form-label" />
+        <TextField fx:id="referenceField" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+    </GridPane>
+    
+    <Separator />
+    
+    <HBox alignment="BOTTOM_RIGHT" spacing="10">
+        <Button text="Cancel" onAction="#handleCancel" styleClass="btn-secondary" />
+        <Button text="Save Payment" onAction="#handleSave" styleClass="btn-primary" />
+    </HBox>
+</VBox>

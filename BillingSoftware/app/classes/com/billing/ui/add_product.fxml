@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="0" prefWidth="620"
+      stylesheets="@../styles/style.css" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.billing.controller.AddProductController"
+      style="-fx-background-color: white;">
+
+    <!-- Dialog Title Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="8"
+          style="-fx-background-color: linear-gradient(to bottom, #f8f9fa, #e9ecef); -fx-padding: 10 15; -fx-border-color: #dee2e6; -fx-border-width: 0 0 1 0;">
+        <FontIcon iconLiteral="fas-plus-circle" iconSize="16" iconColor="#17a2b8" />
+        <Label text="Add Product/Service" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="✕" onAction="#handleCancel"
+                style="-fx-background-color: transparent; -fx-font-size: 16; -fx-cursor: hand; -fx-text-fill: #666;" />
+    </HBox>
+
+    <!-- Scrollable Content -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent; -fx-background: white;">
+        <VBox spacing="18" style="-fx-padding: 20 25;">
+
+            <!-- ═══ Product/Service Fieldset ═══ -->
+            <VBox spacing="14"
+                  style="-fx-border-color: #bbb; -fx-border-width: 1; -fx-border-style: segments(5,5); -fx-padding: 20 18 18 18;">
+
+                <!-- Fieldset legend label -->
+                <Label text="Product/Service"
+                       style="-fx-font-weight: bold; -fx-font-size: 12; -fx-background-color: white; -fx-padding: 0 6; -fx-translate-y: -30; -fx-translate-x: 5;"
+                       VBox.vgrow="NEVER" />
+
+                <!-- Type and UoM -->
+                <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-translate-y: -12;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Type" prefWidth="35" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="typeSelector" prefWidth="140" />
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="UoM" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="uomField" prefWidth="110" />
+                    </HBox>
+                </HBox>
+
+                <!-- Product Name -->
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-translate-y: -8;">
+                    <Label text="Product Name" prefWidth="100" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="nameField" HBox.hgrow="ALWAYS"
+                               style="-fx-border-color: #17a2b8; -fx-border-width: 1.5; -fx-padding: 6;" />
+                </HBox>
+
+                <!-- Description -->
+                <HBox spacing="10" alignment="TOP_LEFT" style="-fx-translate-y: -4;">
+                    <Label text="Description" prefWidth="100" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="descriptionArea" prefHeight="75" HBox.hgrow="ALWAYS"
+                              style="-fx-border-color: #ccc; -fx-border-width: 1;" />
+                </HBox>
+
+                <Separator />
+
+                <!-- ── Product-type fields ── -->
+                <VBox fx:id="productFieldsBox" spacing="12">
+                    <!-- HSN, Barcode, Generate -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="HSN" prefWidth="65" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="hsnField" prefWidth="130" />
+                        <Label text="Barcode" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="barcodeField" prefWidth="130" />
+                        <Button text="Generate" styleClass="btn-small"
+                                style="-fx-background-color: #f8f9fa; -fx-border-color: #ccc; -fx-cursor: hand;" />
+                    </HBox>
+
+                    <!-- Batch No., Serial No., Expiry Date -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Batch No." prefWidth="65" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="batchNoField" prefWidth="130" />
+                        <Label text="Serial No." styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="serialNoField" prefWidth="130" />
+                        <Label text="Expiry Date" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <DatePicker fx:id="expiryDatePicker" prefWidth="130" />
+                    </HBox>
+
+                    <!-- MRP -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Region prefWidth="65" />
+                        <Label text="MRP" prefWidth="35" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="mrpField" prefWidth="130" />
+                    </HBox>
+                </VBox>
+
+                <!-- ── Service-type fields ── -->
+                <VBox fx:id="serviceFieldsBox" spacing="12" managed="false" visible="false">
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="Generate" styleClass="btn-small"
+                                style="-fx-background-color: #f8f9fa; -fx-border-color: #ccc; -fx-cursor: hand;" />
+                    </HBox>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="SAC" prefWidth="65" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="sacField" prefWidth="160" />
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- ═══ Sales Information Section ═══ -->
+            <VBox spacing="12">
+                <Label text="Sales Information"
+                       style="-fx-font-weight: bold; -fx-font-size: 13; -fx-text-fill: #333;" />
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Unit Price (INR)" prefWidth="100" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="priceField" prefWidth="160" promptText="0.00" />
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Tax" prefWidth="100" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="gstSelector" prefWidth="160" />
+                </HBox>
+
+                <!-- CESS row (Product only) -->
+                <HBox fx:id="cessRow" spacing="10" alignment="CENTER_LEFT">
+                    <Label text="CESS" prefWidth="100" styleClass="form-label" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="cessField" prefWidth="160" />
+                    <Label text="\%" style="-fx-text-fill: #666;" />
+                </HBox>
+            </VBox>
+
+            <!-- Additional custom field row -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="+" style="-fx-text-fill: #17a2b8; -fx-font-size: 18; -fx-font-weight: bold;" />
+                <TextField prefWidth="160" promptText="Custom field" />
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <!-- ═══ Bottom Save Bar ═══ -->
+    <HBox alignment="CENTER_RIGHT"
+          style="-fx-padding: 10 20; -fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 1 0 0 0;">
+        <Button onAction="#handleSave" styleClass="btn-small"
+                style="-fx-background-color: #f8f9fa; -fx-border-color: #ccc; -fx-cursor: hand;">
+            <graphic>
+                <HBox alignment="CENTER" spacing="5">
+                    <FontIcon iconLiteral="fas-check" iconSize="12" iconColor="#17a2b8" />
+                    <Label text="Save" style="-fx-text-fill: #333;" />
+                </HBox>
+            </graphic>
+        </Button>
+    </HBox>
+</VBox>
